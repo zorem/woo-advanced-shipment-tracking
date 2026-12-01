@@ -34,6 +34,15 @@ $ast_ts_logo        = wc_advanced_shipment_tracking()->plugin_dir_url() . 'asset
 $ast_ts_install_url = 'https://wordpress.org/plugins/trackship-for-woocommerce/';
 $ast_ts_learn_url   = 'https://www.trackship.com/';
 
+// Trial offer - same source as the TrackShip admin notice and settings banner.
+$ast_ts_trial_days      = class_exists( 'WC_Advanced_Shipment_Tracking_Admin_Notice' ) ? WC_Advanced_Shipment_Tracking_Admin_Notice::TRACKSHIP_TRIAL_DAYS : 30;
+$ast_ts_trial_shipments = class_exists( 'WC_Advanced_Shipment_Tracking_Admin_Notice' ) ? WC_Advanced_Shipment_Tracking_Admin_Notice::TRACKSHIP_TRIAL_SHIPMENTS : 200;
+$ast_ts_trial_url       = class_exists( 'WC_Advanced_Shipment_Tracking_Admin_Notice' ) ? WC_Advanced_Shipment_Tracking_Admin_Notice::trackship_trial_url( 'trackship-tab' ) : 'https://my.trackship.com/?register=1&promo=ast&utm_source=ast-free&utm_medium=plugin&utm_campaign=ast-trial-dec2026';
+
+// The offer strip, the "Start free trial" button and the offer text in the card
+// show only while the offer runs; after it ends the tab shows its regular content.
+$ast_ts_offer_active = class_exists( 'WC_Advanced_Shipment_Tracking_Admin_Notice' ) && WC_Advanced_Shipment_Tracking_Admin_Notice::trackship_offer_active();
+
 $ast_ts_features = array(
 	__( 'Branded tracking experience in your store', 'woo-advanced-shipment-tracking' ),
 	__( 'Automate your post-shipping workflow', 'woo-advanced-shipment-tracking' ),
@@ -96,11 +105,38 @@ $ast_ts_cards = array(
 						<?php endforeach; ?>
 					</div>
 
+					<?php /* Trial offer, highlighted right above the install button. */ ?>
+					<?php if ( $ast_ts_offer_active ) : ?>
+					<div class="ast-set-ts-offer">
+						<span class="ast-set-ts-offer__icon"><?php zui_icon( 'zap' ); ?></span>
+						<span class="ast-set-ts-offer__item">
+							<?php
+							/* translators: %s: number of trial days. */
+							echo esc_html( sprintf( __( '%s-day free trial', 'woo-advanced-shipment-tracking' ), number_format_i18n( $ast_ts_trial_days ) ) );
+							?>
+						</span>
+						<span class="ast-set-ts-offer__sep" aria-hidden="true"></span>
+						<span class="ast-set-ts-offer__item">
+							<?php
+							/* translators: %s: number of free shipments in the trial. */
+							echo esc_html( sprintf( __( '%s free shipments', 'woo-advanced-shipment-tracking' ), number_format_i18n( $ast_ts_trial_shipments ) ) );
+							?>
+						</span>
+						<span class="ast-set-ts-offer__note"><?php esc_html_e( 'No credit card', 'woo-advanced-shipment-tracking' ); ?></span>
+					</div>
+					<?php endif; ?>
+
 					<div class="ast-set-ts-actions">
 						<a class="ast-set-ts-btn ast-set-ts-btn--primary ts_install_btn" href="<?php echo esc_url( $ast_ts_install_url ); ?>" target="_blank" rel="noopener noreferrer">
 							<?php zui_icon( 'download' ); ?>
 							<span><?php esc_html_e( 'Install TrackShip for WooCommerce', 'woo-advanced-shipment-tracking' ); ?></span>
 						</a>
+						<?php if ( $ast_ts_offer_active ) : ?>
+						<a class="ast-set-ts-btn ast-set-ts-btn--trial" href="<?php echo esc_url( $ast_ts_trial_url ); ?>" target="_blank" rel="noopener noreferrer">
+							<?php zui_icon( 'zap' ); ?>
+							<span><?php esc_html_e( 'Start free trial', 'woo-advanced-shipment-tracking' ); ?></span>
+						</a>
+						<?php endif; ?>
 						<a class="ast-set-ts-btn ast-set-ts-btn--ghost" href="<?php echo esc_url( $ast_ts_learn_url ); ?>" target="_blank" rel="noopener noreferrer">
 							<span><?php esc_html_e( 'Learn more about TrackShip', 'woo-advanced-shipment-tracking' ); ?></span><?php zui_icon( 'arrow-right' ); ?>
 						</a>
@@ -121,7 +157,22 @@ $ast_ts_cards = array(
 						</div>
 
 						<p class="ast-set-ts-card__quote ts_landing_h3">
-							<?php esc_html_e( '"Start for Free — 50 trackers every month, no credit card required. Branded tracking page, automated delivery emails and a dashboard your team will love."', 'woo-advanced-shipment-tracking' ); ?>
+							<?php if ( $ast_ts_offer_active ) : ?>
+							<strong class="ast-set-ts-card__offer">
+								<?php
+								/* translators: %s: number of trial days. */
+								echo esc_html( sprintf( __( 'Start Your %s-Day Free Trial', 'woo-advanced-shipment-tracking' ), number_format_i18n( $ast_ts_trial_days ) ) );
+								?>
+							</strong>
+							<?php
+							/* translators: %s: number of shipments included in the trial. */
+							echo esc_html( sprintf( __( 'Track up to %s shipments and unlock all premium features, including branded tracking pages, automated shipment notifications, and powerful analytics.', 'woo-advanced-shipment-tracking' ), number_format_i18n( $ast_ts_trial_shipments ) ) );
+							?>
+							<?php else : ?>
+								<?php /* Regular TrackShip trial, shown once the December offer has ended. */ ?>
+								<strong class="ast-set-ts-card__offer"><?php esc_html_e( 'Start Your 15-Day Free Trial', 'woo-advanced-shipment-tracking' ); ?></strong>
+								<?php esc_html_e( 'Track up to 100 shipments and unlock all premium features, including branded tracking pages, automated shipment notifications, and powerful analytics. No credit card required. Activate your free trial now!', 'woo-advanced-shipment-tracking' ); ?>
+							<?php endif; ?>
 						</p>
 
 						<div class="ast-set-ts-card__foot">

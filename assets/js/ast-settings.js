@@ -1357,17 +1357,17 @@
 		return m ? decodeURIComponent(m[1]) : 'settings';
 	}
 
+	// More than one banner can be on the page (sale + TrackShip), each with its
+	// own skip list, so every one of them is synced.
 	function syncPromoCard(tab) {
-		var card = document.querySelector('[data-ast-promo-skip-tabs]');
-		if (!card) {
-			return;
-		}
-
-		var skip = (card.getAttribute('data-ast-promo-skip-tabs') || '').split(' ');
-		if (skip.indexOf(tab) !== -1) {
-			card.setAttribute('hidden', '');
-		} else {
-			card.removeAttribute('hidden');
+		var cards = document.querySelectorAll('[data-ast-promo-skip-tabs]');
+		for (var i = 0; i < cards.length; i++) {
+			var skip = (cards[i].getAttribute('data-ast-promo-skip-tabs') || '').split(' ');
+			if (skip.indexOf(tab) !== -1) {
+				cards[i].setAttribute('hidden', '');
+			} else {
+				cards[i].removeAttribute('hidden');
+			}
 		}
 	}
 
