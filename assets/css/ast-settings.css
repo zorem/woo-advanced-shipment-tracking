@@ -1847,6 +1847,23 @@
 .ast-settings-app .ast-set-ts-feature { display: flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 600; color: #cbd5e1; }
 .ast-settings-app .ast-set-ts-feature .zui-icon { width: 16px; height: 16px; color: #34d399; flex: 0 0 auto; }
 
+/* Trial offer strip: green, so it reads as the highlight of the hero. */
+.ast-settings-app .ast-set-ts-offer {
+	display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; align-self: flex-start;
+	padding: 10px 16px; border-radius: 14px;
+	background: rgba(52, 211, 153, 0.12); border: 1px solid rgba(52, 211, 153, 0.45);
+}
+.ast-settings-app .ast-set-ts-offer__icon {
+	display: inline-flex; align-items: center; justify-content: center;
+	width: 26px; height: 26px; border-radius: 50%; background: #34d399; color: #022c22;
+}
+.ast-settings-app .ast-set-ts-offer__icon .zui-icon { width: 15px; height: 15px; }
+.ast-settings-app .ast-set-ts-offer__item { font-size: 15px; font-weight: 800; color: #fff; }
+.ast-settings-app .ast-set-ts-offer__sep { width: 5px; height: 5px; border-radius: 50%; background: #34d399; }
+.ast-settings-app .ast-set-ts-offer__note { font-size: 12px; font-weight: 600; color: #6ee7b7; }
+
+.ast-settings-app .ast-set-ts-card__offer { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 800; color: #0f172a; }
+
 .ast-settings-app .ast-set-ts-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 6px; }
 .ast-settings-app .ast-set-ts-btn {
 	display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -1859,6 +1876,9 @@
 .ast-settings-app .ast-set-ts-btn--primary:hover { background: var(--ast-primary-hover, #2e52b0); color: #fff; }
 .ast-settings-app .ast-set-ts-btn--ghost { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; }
 .ast-settings-app .ast-set-ts-btn--ghost:hover { background: #273548; color: #fff; }
+.ast-settings-app .ast-set-ts-btn--trial { background: #0ae3b9; color: #022c22; border: 1px solid #0ae3b9; box-shadow: 0 10px 24px -10px rgba(10, 227, 185, 0.6); }
+.ast-settings-app .ast-set-ts-btn--trial:hover,
+.ast-settings-app .ast-set-ts-btn--trial:focus { background: #08c9a4; border-color: #08c9a4; color: #022c22; }
 
 .ast-settings-app .ast-set-ts-hero__right { display: flex; justify-content: center; }
 @media (min-width: 1024px) { .ast-settings-app .ast-set-ts-hero__right { justify-content: flex-end; } }
@@ -1868,8 +1888,8 @@
 	width: 100%; max-width: 380px;
 	display: flex; flex-direction: column; gap: 22px;
 	padding: 28px;
-	background: #020617; border: 1px solid #1e293b; border-radius: 26px;
-	box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+	background: #fff; border: 1px solid #e2e8f0; border-radius: 26px;
+	box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
 }
 .ast-settings-app .ast-set-ts-card::before {
 	content: ''; position: absolute; inset: -1px; z-index: -1; border-radius: 27px;
@@ -1883,26 +1903,26 @@
 	display: inline-flex; align-items: center; justify-content: center;
 	background: #CCFBF1;
 	overflow: hidden;
-	box-shadow: 0 0 0 4px #0f172a, 0 8px 20px -6px rgba(13, 148, 136, 0.4);
+	box-shadow: 0 0 0 4px #f1f5f9, 0 8px 20px -6px rgba(13, 148, 136, 0.3);
 }
 .ast-settings-app .ast-set-ts-card__logo img { width: 100%; height: 100%; object-fit: contain; padding: 6px; }
-.ast-settings-app .ast-set-ts-card__name { margin: 0; font-size: 14px; font-weight: 800; color: #fff; }
+.ast-settings-app .ast-set-ts-card__name { margin: 0; font-size: 14px; font-weight: 800; color: #0f172a; }
 .ast-settings-app .ast-set-ts-card__sub { margin: 2px 0 0; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; color: #64748b; font-family: 'JetBrains Mono', ui-monospace, monospace; }
 .ast-settings-app .ast-set-ts-rating {
 	display: inline-flex; align-items: center; gap: 4px; flex: 0 0 auto;
 	padding: 3px 8px; border-radius: var(--ast-radius-pill);
-	background: rgba(251, 191, 36, 0.1); border: 1px solid rgba(251, 191, 36, 0.25);
-	color: #fbbf24; font-size: 10px; font-weight: 800;
+	background: #fffbeb; border: 1px solid #fde68a;
+	color: #b45309; font-size: 10px; font-weight: 800;
 }
-.ast-settings-app .ast-set-ts-rating .zui-icon { width: 12px; height: 12px; fill: #fbbf24; }
-.ast-settings-app .ast-set-ts-card__quote { margin: 0; font-size: 12px; line-height: 1.7; color: #94a3b8; }
+.ast-settings-app .ast-set-ts-rating .zui-icon { width: 12px; height: 12px; fill: #f59e0b; color: #f59e0b; }
+.ast-settings-app .ast-set-ts-card__quote { margin: 0; font-size: 12px; line-height: 1.7; color: #475569; }
 .ast-settings-app .ast-set-ts-card__foot {
 	display: flex; align-items: center; justify-content: space-between; gap: 12px;
-	padding-top: 16px; border-top: 1px solid #1e293b; font-size: 12px; font-weight: 700;
+	padding-top: 16px; border-top: 1px solid #e2e8f0; font-size: 12px; font-weight: 700;
 }
-.ast-settings-app .ast-set-ts-card__nocard { display: inline-flex; align-items: center; gap: 6px; color: #cbd5e1; }
-.ast-settings-app .ast-set-ts-card__nocard .zui-icon { width: 15px; height: 15px; color: #34d399; }
-.ast-settings-app .ast-set-ts-card__more { display: inline-flex; align-items: center; gap: 4px; color: #60a5fa; text-decoration: none; }
+.ast-settings-app .ast-set-ts-card__nocard { display: inline-flex; align-items: center; gap: 6px; color: #334155; }
+.ast-settings-app .ast-set-ts-card__nocard .zui-icon { width: 15px; height: 15px; color: #10b981; }
+.ast-settings-app .ast-set-ts-card__more { display: inline-flex; align-items: center; gap: 4px; color: #2563eb; text-decoration: none; }
 .ast-settings-app .ast-set-ts-card__more:hover { text-decoration: underline; }
 .ast-settings-app .ast-set-ts-card__more .zui-icon { width: 14px; height: 14px; }
 
@@ -3108,6 +3128,94 @@
 	color: var(--zui-text-strong);
 }
 
+/* TrackShip variant: dark navy panel with soft blue glows (same look as the
+   TrackShip tab hero), full TrackShip logo, green CTA. */
+.zui-scope .ast-promo--trackship .ast-promo__panel {
+	position: relative;
+	overflow: hidden;
+	width: 200px;
+	gap: 6px;
+	padding: 18px 16px;
+	background: #0f172a;
+}
+
+.zui-scope .ast-promo--trackship .ast-promo__panel::before,
+.zui-scope .ast-promo--trackship .ast-promo__panel::after {
+	content: '';
+	position: absolute;
+	border-radius: 50%;
+	filter: blur(30px);
+	pointer-events: none;
+}
+
+.zui-scope .ast-promo--trackship .ast-promo__panel::before {
+	top: -50px;
+	right: -50px;
+	width: 140px;
+	height: 140px;
+	background: rgba(59, 100, 211, 0.45);
+}
+
+.zui-scope .ast-promo--trackship .ast-promo__panel::after {
+	bottom: -60px;
+	left: -40px;
+	width: 130px;
+	height: 130px;
+	background: rgba(99, 102, 241, 0.3);
+}
+
+.zui-scope .ast-promo--trackship .ast-promo__panel > * {
+	position: relative;
+	z-index: 1;
+}
+
+/* White-text wordmark, sits straight on the slate panel. */
+.zui-scope .ast-promo--trackship .ast-promo__logo {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	margin-block-end: 8px;
+}
+
+.zui-scope .ast-promo--trackship .ast-promo__logo img {
+	display: block;
+	width: 140px;
+	height: auto;
+}
+
+.zui-scope .ast-promo--trackship .ast-promo__panel-line {
+	font-size: 14px;
+	font-weight: 700;
+	line-height: 1.3;
+	color: #fff;
+}
+
+/* The numbers (15-day, 200) in TrackShip green; the rest of the line stays white. */
+.zui-scope .ast-promo--trackship .ast-promo__hl {
+	color: #0ae3b9;
+}
+
+.zui-scope .ast-promo--trackship .ast-promo__body {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 20px;
+}
+
+.zui-scope .ast-promo--trackship .ast-promo__copy {
+	flex: 1 1 320px;
+	min-width: 0;
+}
+
+.zui-scope .ast-promo--trackship .ast-promo__cta {
+	background: #14a37c;
+}
+
+.zui-scope .ast-promo--trackship .ast-promo__cta:hover,
+.zui-scope .ast-promo--trackship .ast-promo__cta:focus {
+	background: #0f8a68;
+}
+
 @media (max-width: 782px) {
 	.zui-scope .ast-promo {
 		flex-direction: column;
@@ -3123,5 +3231,15 @@
 
 	.zui-scope .ast-promo__panel-num {
 		font-size: 24px;
+	}
+
+	.zui-scope .ast-promo--trackship .ast-promo__panel {
+		width: 100%;
+		flex-wrap: wrap;
+		gap: 6px 12px;
+	}
+
+	.zui-scope .ast-promo--trackship .ast-promo__logo {
+		margin-block-end: 0;
 	}
 }

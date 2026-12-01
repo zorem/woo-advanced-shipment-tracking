@@ -2,11 +2,11 @@
 Contributors: zorem, gaurav1092, eranzorem, satishzorem
 Tags: shipment tracking, order tracking, tracking number, fulfillment, shipping notifications
 Requires at least: 5.3
-Tested up to: 7.1.5
-Stable tag: 4.0.8
+Tested up to: 7.2
+Stable tag: 4.0.9
 Requires PHP: 7.2
 WC requires at least: 5.0
-WC tested up to: 11.3.0
+WC tested up to: 11.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -269,10 +269,13 @@ Yes. AST is compatible with popular custom order number plugins. You can use cus
 
 == Upgrade Notice ==
 
-= 4.0.8 =
-* Dev – Tested with WordPress 7.1.5
+= 4.0.9 =
+* Dev – Tested with WooCommerce 11.3.1 and WordPress 7.2 (pre-release)
 
 == Changelog ==
+
+= 4.0.9 =
+* Dev – Tested with WooCommerce 11.3.1 and WordPress 7.2 (pre-release)
 
 = 4.0.8 =
 * Dev – Tested with WordPress 7.1.5
