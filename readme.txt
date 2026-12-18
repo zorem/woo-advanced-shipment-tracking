@@ -3,10 +3,10 @@ Contributors: zorem, gaurav1092, eranzorem, satishzorem
 Tags: shipment tracking, order tracking, tracking number, fulfillment, shipping notifications
 Requires at least: 5.3
 Tested up to: 7.2
-Stable tag: 4.0.9
+Stable tag: 4.1.0
 Requires PHP: 7.2
 WC requires at least: 5.0
-WC tested up to: 11.3.1
+WC tested up to: 11.3.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -35,25 +35,6 @@ Whether you ship 5 orders a day or 5,000, AST fits your workflow without adding 
 * **PayPal Tracking Ready** — AST stores tracking data in the correct structure for PayPal syncing. Automated PayPal tracking sync (to release holds and reduce disputes) is available in AST PRO.
 * **Built for Performance** — Lightweight, optimized code. Zero measurable impact on page load speed, Core Web Vitals, or checkout performance.
 
-= 1010+ Shipping Carriers Worldwide =
-
-AST ships with tracking links already built for more than 1,010 carriers, so you select the ones you use and the Track button works immediately. A selection of what's included:
-
-* **United States & Canada** — USPS, UPS, FedEx, DHL Express, OnTrac, LaserShip, Canada Post, Purolator, Canpar
-* **Mexico, Central & South America** — Estafeta, Correos de México, Correios (Brazil), Jadlog, Loggi, Blue Express, Chilexpress, Correo Argentino, OCA, Andreani, Servientrega, Coordinadora
-* **United Kingdom & Ireland** — Royal Mail, Parcelforce, DPD UK, Evri, Yodel, DHL Parcel UK, An Post, Fastway
-* **Western Europe** — DHL Paket, Deutsche Post, Hermes Germany, DPD, GLS, La Poste, Colissimo, Chronopost, Mondial Relay, Colis Privé, PostNL, bpost, Swiss Post, Austrian Post
-* **Southern Europe** — Correos, Correos Express, SEUR, MRW, Nacex, CTT, Poste Italiane, BRT, SDA, Hellenic Post (ELTA)
-* **Northern & Eastern Europe** — PostNord, Posti, Bring, Poczta Polska, InPost, Česká pošta, Magyar Posta, Nova Poshta, Russian Post
-* **India** — India Post, Delhivery, Blue Dart, DTDC, Ecom Express, Xpressbees, Shadowfax, Gati
-* **China & East Asia** — China Post, China EMS, SF Express, YTO, ZTO, STO, Yunda, 4PX, Yanwen, Yun Express, ePacket, Japan Post, Yamato, Sagawa, Korea Post, CJ Logistics
-* **Southeast Asia & Oceania** — Singapore Post, Pos Malaysia, J&T Express, Ninja Van, Thailand Post, Kerry Express, Vietnam Post, Giao Hang Nhanh, Australia Post, StarTrack, Sendle, CouriersPlease, New Zealand Post
-* **Middle East & Africa** — Aramex, Emirates Post, Saudi Post (SPL), Qatar Post, Israel Post, PTT, Yurtiçi Kargo, MNG Kargo, South African Post Office, The Courier Guy, Jumia
-
-[View the full carrier list →](https://docs.zorem.com/docs/ast-free/shipping-carriers/#shipping-carriers-list-options/)
-
-If a carrier you ship with is missing, request it on the [feature request board](https://feedback.zorem.com/ast). Adding your own carrier with a custom name, logo and tracking URL is available in AST PRO.
-
 = How It Works =
 
 1. Install and activate AST — it takes under 2 minutes.
@@ -62,21 +43,6 @@ If a carrier you ship with is missing, request it on the [feature request board]
 4. AST automatically includes the tracking info and a clickable "Track" link in the customer's order email and My Account page.
 
 No complex setup. No external accounts. It just works.
-
-= Who Uses Advanced Shipment Tracking =
-
-AST is used across every kind of WooCommerce store that ships physical goods:
-
-* **Dropshipping stores** — tracking arrives from suppliers as a CSV or an API push, often from Chinese logistics providers like ePacket, Yanwen, Yun Express and 4PX. Import it in bulk rather than pasting numbers one at a time.
-* **High-volume and multi-warehouse stores** — hundreds of shipments a day, split across couriers, imported by CSV or REST API.
-* **Subscription boxes** — a recurring shipment every cycle, each one needing its own tracking link and its own notification.
-* **Made-to-order, handmade and print-on-demand stores** — long lead times make the "Shipped" status the moment the customer has been waiting for.
-* **Multi-vendor marketplaces** — vendors add tracking to their own orders on Dokan, WCFM or Product Vendors, and customers see it in the standard WooCommerce flow.
-* **Cross-border and international sellers** — one order might move through a domestic courier, an international line haul and a last-mile carrier, each with its own tracking number. Add as many as the shipment needs.
-* **Cash-on-delivery markets** — in India, Southeast Asia and the Middle East, a visible tracking link reduces refused deliveries and the returns to origin that follow.
-* **Stores leaving the official WooCommerce Shipment Tracking extension** — existing tracking data migrates automatically on activation, so no customer loses their link.
-
-Whatever the volume, the job is the same: the customer should be able to find out where their parcel is without emailing you.
 
 = Free vs PRO — What's the Difference? =
 
@@ -107,7 +73,47 @@ AST Free gives you everything you need to add shipment tracking to WooCommerce. 
 * **Custom Email Templates** — Enhanced, branded shipping notification emails.
 * **Priority Support** — Faster, dedicated assistance from the Zorem team.
 
+See AST PRO in action:
+
+https://www.youtube.com/watch?v=8pvwQF7KBU4
+
+*This video shows AST PRO. Everything listed under "AST Free includes" above is in this free plugin.*
+
 👉 [Get AST PRO](https://www.zorem.com/product/woocommerce-advanced-shipment-tracking/)
+
+= 1010+ Shipping Carriers Worldwide =
+
+AST ships with tracking links already built for more than 1,010 carriers, so you select the ones you use and the Track button works immediately. A selection of what's included:
+
+* **United States & Canada** — USPS, UPS, FedEx, DHL Express, OnTrac, LaserShip, Canada Post, Purolator, Canpar
+* **Mexico, Central & South America** — Estafeta, Correos de México, Correios (Brazil), Jadlog, Loggi, Blue Express, Chilexpress, Correo Argentino, OCA, Andreani, Servientrega, Coordinadora
+* **United Kingdom & Ireland** — Royal Mail, Parcelforce, DPD UK, Evri, Yodel, DHL Parcel UK, An Post, Fastway
+* **Western Europe** — DHL Paket, Deutsche Post, Hermes Germany, DPD, GLS, La Poste, Colissimo, Chronopost, Mondial Relay, Colis Privé, PostNL, bpost, Swiss Post, Austrian Post
+* **Southern Europe** — Correos, Correos Express, SEUR, MRW, Nacex, CTT, Poste Italiane, BRT, SDA, Hellenic Post (ELTA)
+* **Northern & Eastern Europe** — PostNord, Posti, Bring, Poczta Polska, InPost, Česká pošta, Magyar Posta, Nova Poshta, Russian Post
+* **India** — India Post, Delhivery, Blue Dart, DTDC, Ecom Express, Xpressbees, Shadowfax, Gati
+* **China & East Asia** — China Post, China EMS, SF Express, YTO, ZTO, STO, Yunda, 4PX, Yanwen, Yun Express, ePacket, Japan Post, Yamato, Sagawa, Korea Post, CJ Logistics
+* **Southeast Asia & Oceania** — Singapore Post, Pos Malaysia, J&T Express, Ninja Van, Thailand Post, Kerry Express, Vietnam Post, Giao Hang Nhanh, Australia Post, StarTrack, Sendle, CouriersPlease, New Zealand Post
+* **Middle East & Africa** — Aramex, Emirates Post, Saudi Post (SPL), Qatar Post, Israel Post, PTT, Yurtiçi Kargo, MNG Kargo, South African Post Office, The Courier Guy, Jumia
+
+[View the full carrier list →](https://docs.zorem.com/docs/ast-free/shipping-carriers/#shipping-carriers-list-options/)
+
+If a carrier you ship with is missing, request it on the [feature request board](https://feedback.zorem.com/ast). Adding your own carrier with a custom name, logo and tracking URL is available in AST PRO.
+
+= Who Uses Advanced Shipment Tracking =
+
+AST is used across every kind of WooCommerce store that ships physical goods:
+
+* **Dropshipping stores** — tracking arrives from suppliers as a CSV or an API push, often from Chinese logistics providers like ePacket, Yanwen, Yun Express and 4PX. Import it in bulk rather than pasting numbers one at a time.
+* **High-volume and multi-warehouse stores** — hundreds of shipments a day, split across couriers, imported by CSV or REST API.
+* **Subscription boxes** — a recurring shipment every cycle, each one needing its own tracking link and its own notification.
+* **Made-to-order, handmade and print-on-demand stores** — long lead times make the "Shipped" status the moment the customer has been waiting for.
+* **Multi-vendor marketplaces** — vendors add tracking to their own orders on Dokan, WCFM or Product Vendors, and customers see it in the standard WooCommerce flow.
+* **Cross-border and international sellers** — one order might move through a domestic courier, an international line haul and a last-mile carrier, each with its own tracking number. Add as many as the shipment needs.
+* **Cash-on-delivery markets** — in India, Southeast Asia and the Middle East, a visible tracking link reduces refused deliveries and the returns to origin that follow.
+* **Stores leaving the official WooCommerce Shipment Tracking extension** — existing tracking data migrates automatically on activation, so no customer loses their link.
+
+Whatever the volume, the job is the same: the customer should be able to find out where their parcel is without emailing you.
 
 = Automate Tracking Updates with TrackShip =
 
@@ -273,6 +279,10 @@ Yes. AST is compatible with popular custom order number plugins. You can use cus
 * Dev – Tested with WooCommerce 11.3.1 and WordPress 7.2 (pre-release)
 
 == Changelog ==
+
+= 4.1.0 =
+* Dev – Tested with WooCommerce 11.3.2 and WordPress 7.2
+* New – AI agents can now view, add and remove shipment tracking on your orders. See the new Agents OS tab on the settings page to get started (requires WordPress 6.9 or later).
 
 = 4.0.9 =
 * Dev – Tested with WooCommerce 11.3.1 and WordPress 7.2 (pre-release)

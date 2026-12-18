@@ -1,0 +1,44 @@
+/* Zorem Notices: one card, works on any wp-admin screen. Keep it small.
+   The --zn-* properties are the design set on zorem.com; without them the defaults apply. */
+#wpbody .zorem-notice{--zn:#3b64d3;position:relative;display:flex;gap:16px;align-items:flex-start;margin:12px 0;padding:var(--zn-pad,18px) 48px var(--zn-pad,18px) 20px;background:var(--zn-bg,#fff);border:1px solid #e2e8f0;border-inline-start:4px solid var(--zn);border-radius:var(--zn-radius,12px);box-shadow:0 1px 2px rgba(15,23,42,.04);color:var(--zn-title,#0f172a);font-size:var(--zn-text-size,13px);line-height:1.5;box-sizing:border-box}
+#wpbody .zorem-notice--success{--zn:#16a34a}
+#wpbody .zorem-notice--warning{--zn:#d97706}
+#wpbody .zorem-notice--error{--zn:#dc2626}
+#wpbody .zorem-notice--promo{--zn:#4f46e5}
+#wpbody .zorem-notice[hidden]{display:none}
+.zorem-notice__icon{flex:0 0 44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:#eef2ff;color:#4f46e5;overflow:hidden}
+.zorem-notice__icon img{width:100%;height:100%;object-fit:contain}
+.zorem-notice__body{min-width:0;overflow-wrap:anywhere}
+#wpbody .zorem-notice__title{display:block;color:var(--zn-title,#0f172a);font-size:var(--zn-title-size,15px)}
+#wpbody .zorem-notice__text{color:var(--zn-text,#475569)}
+#wpbody .zorem-notice__text code{padding:1px 7px;background:#f1f5f9;border:1px dashed #cbd5e1;border-radius:5px;color:#0f172a;font-size:.92em;font-weight:700}
+#wpbody .zorem-notice__text s{opacity:.7}
+#wpbody .zorem-notice__text a,#wpbody .zorem-notice a.zorem-notice__link{color:var(--zn-link,#2271b1)}
+.zorem-notice__actions{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:12px}
+#wpbody .zorem-notice a.zorem-notice__btn{padding:8px 16px;border-radius:var(--zn-btn-radius,8px);background:var(--zn-btn,var(--zn));color:var(--zn-btn-text,#fff);font-weight:600;text-decoration:none}
+#wpbody .zorem-notice--warning a.zorem-notice__btn{background:var(--zn-btn,#b45309)}
+#wpbody .zorem-notice--success a.zorem-notice__btn{background:var(--zn-btn,#15803d)}
+#wpbody .zorem-notice a.zorem-notice__btn:hover{filter:brightness(.9)}
+.zorem-notice__close{position:absolute;top:10px;inset-inline-end:10px;width:28px;height:28px;border:0;background:none;color:var(--zn-text,#64748b);font-size:20px;line-height:1;cursor:pointer}
+.zorem-notice__close:hover{color:var(--zn-title,#0f172a)}
+
+/* Button on the right of the text. */
+.zorem-notice--row .zorem-notice__body{flex:1;display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+.zorem-notice--row .zorem-notice__copy{flex:1 1 260px}
+.zorem-notice--row .zorem-notice__actions{margin-top:0}
+
+/* Settings page banner. */
+#wpbody .zorem-notice--banner{gap:0;align-items:stretch;padding:0;border-inline-start:1px solid #e2e8f0;overflow:hidden}
+#wpbody .zorem-notice--inside{margin:16px 20px 0}
+.zorem-notice--banner .zorem-notice__body{flex:1;padding:var(--zn-pad,18px) 20px}
+.zorem-notice--banner .zorem-notice__icon{align-self:center;margin-inline-start:20px}
+.zorem-notice__panel{flex:0 0 auto;min-width:132px;max-width:220px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:16px 12px;background:var(--zn-panel,linear-gradient(160deg,#1e293b,#020617));color:var(--zn-panel-text,#fff);text-align:center}
+.zorem-notice__panel-top{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+.zorem-notice__panel-big{font-size:34px;font-weight:800;line-height:1}
+.zorem-notice__panel-bottom{font-size:12px;font-weight:600;opacity:.9}
+@media(max-width:600px){#wpbody .zorem-notice--banner{flex-direction:column}.zorem-notice__panel{max-width:none}.zorem-notice--banner .zorem-notice__icon{align-self:flex-start;margin:16px 0 0 20px}}
+
+/* Own image or custom HTML: no card of ours around it. */
+#wpbody .zorem-notice--own{display:block;padding:0;border:0;border-radius:12px;background:none;box-shadow:none;contain:paint;container-type:inline-size}
+.zorem-notice--own img{display:block;width:100%;height:auto}
+.zorem-notice--own .zorem-notice__close{top:6px;inset-inline-end:6px;border-radius:50%;background:#fff;color:#111827}

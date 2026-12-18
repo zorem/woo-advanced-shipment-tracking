@@ -4,14 +4,14 @@
  * Plugin Name: Advanced Shipment Tracking for WooCommerce
  * Plugin URI: https://www.zorem.com/products/woocommerce-advanced-shipment-tracking/
  * Description: Add shipment tracking information to your WooCommerce orders and provide customers with an easy way to track their orders. Shipment tracking Info will appear in customers accounts (in the order panel) and in WooCommerce order complete email.
- * Version: 4.0.9
+ * Version: 4.1.0
  * Author: zorem
  * Author URI: https://www.zorem.com
  * License: GPL-2.0+
  * License URI:
  * Text Domain: woo-advanced-shipment-tracking
  * Domain Path: /lang
- * WC tested up to: 11.3.1
+ * WC tested up to: 11.3.2
  * Requires Plugins: woocommerce
  */
 
@@ -50,7 +50,7 @@ class Zorem_Woocommerce_Advanced_Shipment_Tracking {
 	 *
 	 * @var string
 	 */
-	public $version = '4.0.9';
+	public $version = '4.1.0';
 	public $plugin_file;
 	public $plugin_path;
 	public $table;
@@ -375,6 +375,26 @@ class Zorem_Woocommerce_Advanced_Shipment_Tracking {
 
 		require_once $this->get_plugin_path() . '/includes/email-manager.php';
 		require_once $this->get_plugin_path() . '/includes/class-wc-settings-helpers.php';
+
+		// Messages from zorem.com (shared library, see includes/zorem-notices/).
+		require_once $this->get_plugin_path() . '/includes/zorem-notices/loader.php';
+		Zorem_Notices::register( 'ast-free', $this->version, array(
+			'type'             => 'free',
+			'settings_screens' => array( 'woocommerce_page_woocommerce-advanced-shipment-tracking' ),
+			// Banners show under the tab bar, see includes/settings/layout-app.php.
+			'banner'           => true,
+			// View and dismiss stats are sent only after the usage data opt-in.
+			'tracking'         => function () {
+				return 1 === (int) get_option( 'ast_enable_usage_data', 0 );
+			},
+		) );
+
+		// Agents OS / WordPress Abilities API (WordPress 6.9+): the ast/ abilities.
+		// Loaded unconditionally: WooCommerce can ship the Abilities API itself and
+		// loads after this plugin, so wp_register_ability() may not exist yet here.
+		// Every hook in the class checks for the API before it registers anything.
+		require_once $this->get_plugin_path() . '/includes/abilities/class-ast-abilities.php';
+		ast_free_abilities()->init();
 	}
 
 	/**
