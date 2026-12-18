@@ -2,8 +2,7 @@
 /**
  * AST - Settings screen: TrackShip free trial banner.
  *
- * Sits directly under the top tab bar, below the sale banner (pro-promo.php)
- * while that one runs. Shows until TRACKSHIP_OFFER_ENDS.
+ * Sits directly under the top tab bar. Shows until TRACKSHIP_OFFER_ENDS.
  *
  * Not dismissible: it is one compact row above the settings, not inside them.
  * It is skipped on the TrackShip tab (already a full TrackShip page) and on
@@ -27,7 +26,7 @@ if ( ! class_exists( 'WC_Advanced_Shipment_Tracking_Admin_Notice' ) || ! WC_Adva
 	return;
 }
 
-// Same skip list format as pro-promo.php; ast-settings.js reads it off the
+// Tabs without this banner; ast-settings.js reads the list off the
 // banner to keep it in sync when tabs swap without a reload.
 $ast_ts_promo_skip_tabs = array( 'addons', 'trackship' );
 $ast_ts_promo_tab       = isset( $ast_active_tab ) ? $ast_active_tab : 'settings';

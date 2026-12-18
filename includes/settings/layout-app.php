@@ -52,6 +52,7 @@ $ast_app_tabs = apply_filters( 'ast_settings_app_tabs', array(
 	'integrations'       => SHIPMENT_TRACKING_PATH . '/includes/views/admin_options_integrations.php',
 	'addons'             => SHIPMENT_TRACKING_PATH . '/includes/views/admin_options_addons.php',
 	'trackship'          => SHIPMENT_TRACKING_PATH . '/includes/views/admin_options_trackship_integration.php',
+	'agents-os'          => SHIPMENT_TRACKING_PATH . '/includes/views/admin_options_agents_os.php',
 ) );
 if ( ! isset( $ast_app_tabs[ $ast_active_tab ] ) ) {
 	$ast_active_tab = 'settings';
@@ -64,10 +65,13 @@ if ( ! isset( $ast_app_tabs[ $ast_active_tab ] ) ) {
 	<?php require __DIR__ . '/header.php'; ?>
 
 	<?php
-	// Banners under the tab bar. Each one decides for itself whether to show
-	// (sale window, TrackShip offer window), so both can be up at the same time.
-	require __DIR__ . '/partials/pro-promo.php';
+	// TrackShip banner under the tab bar. It decides for itself whether to show.
 	require __DIR__ . '/partials/trackship-promo.php';
+	?>
+
+	<?php
+	// Banner from zorem.com. The message itself says on which tabs it shows.
+	do_action( 'zorem_notices_banner', 'ast-free', $ast_active_tab );
 	?>
 
 	<?php foreach ( $ast_app_tabs as $ast_tab => $ast_src ) : ?>

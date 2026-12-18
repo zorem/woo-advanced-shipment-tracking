@@ -361,6 +361,16 @@ class WC_Advanced_Shipment_Tracking_Admin {
 				'badge'     => 'PRO',
 				'name'  => 'tabs',
 			),
+			// Agents OS tab: promotes Agents OS and explains how AI agents use
+			// AST through MCP (the ast/ abilities).
+			'agents_os_tab' => array(
+				'title'		=> __( 'Agents OS', 'woo-advanced-shipment-tracking' ),
+				'show'      => true,
+				'class'     => 'tab_label',
+				'data-tab'  => 'agents-os',
+				'data-label' => __( 'Agents OS', 'woo-advanced-shipment-tracking' ),
+				'name'  => 'tabs',
+			),
 			'tab4' => array(
 				'title'		=> __( 'CSV Import', 'woo-advanced-shipment-tracking' ),
 				'show'      => true,
