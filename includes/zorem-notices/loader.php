@@ -101,7 +101,8 @@ if ( ! class_exists( 'Zorem_Notices', false ) ) {
 		}
 
 		/**
-		 * Start the newest copy.
+		 * Start the newest copy whose client file is there. Some hosts' malware
+		 * scanners delete that file; messages then stop, but the site keeps working.
 		 */
 		public static function boot() {
 			if ( null !== self::$client || ! self::$copies ) {
@@ -109,11 +110,18 @@ if ( ! class_exists( 'Zorem_Notices', false ) ) {
 			}
 			$versions = array_keys( self::$copies );
 			usort( $versions, 'version_compare' );
-			$version = end( $versions );
 
-			require_once self::$copies[ $version ];
-			self::$client = new Zorem_Notices_Client( $version );
-			self::$client->init();
+			foreach ( array_reverse( $versions ) as $version ) {
+				if ( ! is_readable( self::$copies[ $version ] ) ) {
+					continue;
+				}
+				require_once self::$copies[ $version ];
+				if ( class_exists( 'Zorem_Notices_Client', false ) ) {
+					self::$client = new Zorem_Notices_Client( $version );
+					self::$client->init();
+				}
+				return;
+			}
 		}
 
 		/**
@@ -138,7 +146,7 @@ if ( ! class_exists( 'Zorem_Notices', false ) ) {
 				update_option( 'zorem_notices_plugins', array_values( $installed ) );
 				return;
 			}
-			foreach ( array( 'plugins', 'settings', 'cache', 'queue', 'salt' ) as $name ) {
+			foreach ( array( 'plugins', 'settings', 'cache', 'queue', 'salt', 'dismissed' ) as $name ) {
 				delete_option( 'zorem_notices_' . $name );
 			}
 			wp_clear_scheduled_hook( 'zorem_notices_fetch' );
@@ -148,4 +156,8 @@ if ( ! class_exists( 'Zorem_Notices', false ) ) {
 	}
 }
 
-Zorem_Notices::add_copy( '1.4.1', __DIR__ . '/class-zorem-notices-client.php' );
+// Announce this copy only when its client file is there: loaders before 1.4.3,
+// bundled in other Zorem plugins, require the newest copy without checking.
+if ( is_readable( __DIR__ . '/class-zorem-notices-client.php' ) ) {
+	Zorem_Notices::add_copy( '1.4.3', __DIR__ . '/class-zorem-notices-client.php' );
+}
