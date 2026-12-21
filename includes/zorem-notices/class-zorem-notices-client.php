@@ -185,10 +185,39 @@ class Zorem_Notices_Client {
 				'time'     => time(),
 				'ttl'      => $ttl ? min( 7 * DAY_IN_SECONDS, max( HOUR_IN_SECONDS, $ttl ) ) : 12 * HOUR_IN_SECONDS,
 				'messages' => $messages,
+				'rules'    => $this->sanitize_rules( isset( $data['rules'] ) ? $data['rules'] : array() ),
 			),
 			false
 		);
 		return true;
+	}
+
+	/**
+	 * Store rules from the API: if the site has all plugins in 'has' and none in 'not',
+	 * only the notice 'show' may show. Top first.
+	 *
+	 * @param mixed $raw Rules from the API.
+	 * @return array[]
+	 */
+	private function sanitize_rules( $raw ) {
+		$rules = array();
+		$slugs = function ( $list ) {
+			return is_array( $list ) ? array_values( array_filter( $list, function ( $slug ) {
+				return is_string( $slug ) && preg_match( '/^[a-z0-9-]{1,40}$/', $slug );
+			} ) ) : array();
+		};
+		foreach ( is_array( $raw ) ? array_slice( $raw, 0, self::MAX_MESSAGES ) : array() as $rule ) {
+			$has = is_array( $rule ) && isset( $rule['has'] ) ? $slugs( $rule['has'] ) : array();
+			$id  = is_array( $rule ) && isset( $rule['show'] ) ? absint( $rule['show'] ) : 0;
+			if ( $has && $id ) {
+				$rules[] = array(
+					'has'  => $has,
+					'not'  => isset( $rule['not'] ) ? $slugs( $rule['not'] ) : array(),
+					'show' => $id,
+				);
+			}
+		}
+		return $rules;
 	}
 
 	/**
@@ -525,8 +554,21 @@ class Zorem_Notices_Client {
 		$found     = array();
 		$dismissed = $this->dismissed();
 		$plugins   = Zorem_Notices::plugins();
+		$closed    = $this->closed_priority( $dismissed );
+		$rule      = $this->store_rule();
 		foreach ( $this->cache()['messages'] as $message ) {
 			if ( $this->is_hidden( $message, $dismissed ) || ! current_user_can( $message['capability'] ) ) {
+				continue;
+			}
+			$notice = ! $this->is_banner( $message ) && 'error' !== $message['style'];
+			if ( $notice && $rule ) {
+				// A store rule fits this site: only its notice, also in the plugins of the rule.
+				if ( $rule['show'] !== (int) $message['id'] ) {
+					continue;
+				}
+				$message['plugins'] = array_values( array_unique( array_merge( $message['plugins'], $rule['has'] ) ) );
+			} elseif ( $notice && $message['priority'] < $closed ) {
+				// A closed notice keeps notices with a lower priority away while it runs.
 				continue;
 			}
 			if ( ! $this->required_plugin_active( $message ) ) {
@@ -601,7 +643,52 @@ class Zorem_Notices_Client {
 	}
 
 	/**
-	 * Outside its dates, or dismissed / snoozed by this user.
+	 * The first store rule that fits this site, while its notice runs. Plugins are the
+	 * Zorem plugins active here, by the slug they register with.
+	 *
+	 * @return array|null 'has', 'not' and 'show'.
+	 */
+	private function store_rule() {
+		$cache = $this->cache();
+		if ( empty( $cache['rules'] ) ) {
+			return null;
+		}
+		$here = array_keys( Zorem_Notices::plugins() );
+		$now  = time();
+		$runs = array();
+		foreach ( $cache['messages'] as $message ) {
+			if ( ! $this->is_banner( $message ) && $now >= $message['starts'] && ( ! $message['ends'] || $now <= $message['ends'] ) ) {
+				$runs[] = (int) $message['id'];
+			}
+		}
+		foreach ( $cache['rules'] as $rule ) {
+			if ( in_array( $rule['show'], $runs, true ) && ! array_diff( $rule['has'], $here ) && ! array_intersect( $rule['not'], $here ) ) {
+				return $rule;
+			}
+		}
+		return null;
+	}
+
+	/**
+	 * Highest priority of a notice that was closed on this site and still runs, 0 when none.
+	 * Once it ends or is paused on zorem.com, it leaves the cache and lower ones show again.
+	 *
+	 * @param array $dismissed Message id => time it may return, 0 for never.
+	 * @return int
+	 */
+	private function closed_priority( $dismissed ) {
+		$top = 0;
+		$now = time();
+		foreach ( $this->cache()['messages'] as $message ) {
+			if ( isset( $dismissed[ $message['id'] ] ) && ! $this->is_banner( $message ) && $now >= $message['starts'] && ( ! $message['ends'] || $now <= $message['ends'] ) ) {
+				$top = max( $top, (int) $message['priority'] );
+			}
+		}
+		return $top;
+	}
+
+	/**
+	 * Outside its dates, or dismissed / snoozed on this site.
 	 *
 	 * @param array $message   Message.
 	 * @param array $dismissed Message id => time it may return, 0 for never.
@@ -654,6 +741,10 @@ class Zorem_Notices_Client {
 			if ( ! in_array( $slug, $message['plugins'], true ) ) {
 				continue;
 			}
+			// A site with the PRO or WooCommerce.com version gets nothing meant for the free one.
+			if ( 'free' === $plugin['type'] && $this->has_paid_version( $slug ) ) {
+				continue;
+			}
 			if ( '' !== $message['version_rule'] ) {
 				if ( ! preg_match( '/^(<=|>=|<|>|=)\s*(\d+(?:\.\d+)*)$/', $message['version_rule'], $rule ) || ! version_compare( $plugin['version'], $rule[2], $rule[1] ) ) {
 					continue;
@@ -665,6 +756,24 @@ class Zorem_Notices_Client {
 			$slugs[] = $slug;
 		}
 		return $slugs;
+	}
+
+	/**
+	 * Whether a PRO or WooCommerce.com version of this free plugin is active here.
+	 * Versions of one plugin share the slug without -free, -pro and -woo:
+	 * ast-free, ast-pro and ast-pro-woo are all "ast".
+	 *
+	 * @param string $slug Slug of a free plugin.
+	 * @return bool
+	 */
+	private function has_paid_version( $slug ) {
+		$base = preg_replace( '/(-(free|pro|woo))+$/', '', $slug );
+		foreach ( Zorem_Notices::plugins() as $other => $plugin ) {
+			if ( 'free' !== $plugin['type'] && preg_replace( '/(-(free|pro|woo))+$/', '', $other ) === $base ) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/**
@@ -908,17 +1017,20 @@ class Zorem_Notices_Client {
 	}
 
 	/**
-	 * This user's dismissals: message id => time it may return, 0 for never.
+	 * Dismissals on this site: message id => time it may return, 0 for never.
+	 * One user closing a message closes it for every user of the site. Older
+	 * versions kept them per user: those still count for that user.
 	 *
 	 * @return array
 	 */
 	private function dismissed() {
-		$dismissed = get_user_meta( get_current_user_id(), self::META, true );
-		return is_array( $dismissed ) ? $dismissed : array();
+		$site = get_option( self::META, array() );
+		$user = get_user_meta( get_current_user_id(), self::META, true );
+		return ( is_array( $site ) ? $site : array() ) + ( is_array( $user ) ? $user : array() );
 	}
 
 	/**
-	 * AJAX: dismiss or snooze one message for this user.
+	 * AJAX: dismiss or snooze one message for the whole site.
 	 */
 	public function ajax_dismiss() {
 		check_ajax_referer( 'zorem_notices_dismiss', 'nonce' );
@@ -932,12 +1044,14 @@ class Zorem_Notices_Client {
 			if ( 'none' === $message['dismiss'] || ! current_user_can( $message['capability'] ) ) {
 				wp_send_json_error( null, 403 );
 			}
-			$dismissed = $this->dismissed();
+			$dismissed = get_option( self::META, array() );
+			$dismissed = is_array( $dismissed ) ? $dismissed : array();
 			unset( $dismissed[ $id ] );
 			$dismissed[ $id ] = 'snooze' === $message['dismiss'] ? time() + 7 * DAY_IN_SECONDS : 0;
-			update_user_meta( get_current_user_id(), self::META, array_slice( $dismissed, -200, null, true ) );
+			update_option( self::META, array_slice( $dismissed, -200, null, true ), false );
 
-			if ( in_array( $plugin, $message['plugins'], true ) ) {
+			$rule = $this->store_rule();
+			if ( in_array( $plugin, $message['plugins'], true ) || ( $rule && $rule['show'] === $id && in_array( $plugin, $rule['has'], true ) ) ) {
 				$message['plugin'] = $plugin;
 				$this->record( $message, 'dismiss' );
 			}
