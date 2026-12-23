@@ -140,6 +140,7 @@ AST is tested and compatible with the WooCommerce plugins you're already using:
 * **PDF invoices** — PDF Invoices & Packing Slips for WooCommerce, WooCommerce PDF Invoices
 * **SMS notifications** — SMS for WooCommerce, YITH WooCommerce SMS Notifications
 * **Custom order numbers** — Sequential Order Number, WooCommerce Custom Order Numbers
+* **Agents OS** — connect Claude or ChatGPT and let an agent look up, add and remove shipment tracking on your orders. Get the free [Zorem Agents OS plugin](https://wordpress.org/plugins/zorem-ai-agent-connector/) or see [Agents OS PRO](https://www.zorem.com/product/agents-os/?utm_source=ast-free&utm_medium=readme&utm_campaign=agents-os)
 
 [Full compatibility list →](https://docs.zorem.com/docs/ast-free/compatibility/)
 
@@ -162,6 +163,7 @@ Want to contribute? [Submit a translation →](https://docs.zorem.com/docs/ast-f
 * [Zorem Returns](https://www.zorem.com/product/zorem-returns/) — Self-service returns, exchanges, and store credit management for WooCommerce.
 * [Customer Email Verification PRO](https://www.zorem.com/product/customer-email-verification/) — Block fake accounts and spam orders with OTP-based email verification.
 * [Country Based Restrictions PRO](https://www.zorem.com/product/country-based-restriction-pro/) — Restrict products and payment gateways by customer country using WooCommerce geolocation.
+* [Zorem Agents OS](https://wordpress.org/plugins/zorem-ai-agent-connector/) — Let AI work on your WordPress site without giving it your admin login. Connect Claude or ChatGPT through an agent with its own permissions.
 
 Explore the full catalog at [zorem.com →](https://www.zorem.com/)
 
